@@ -6,10 +6,13 @@ export class ApplicationModule {
   private readonly server: Hono; // CHANGED
   private readonly database: Database;
   private readonly users: UsersModule;
+  private readonly chats: chatsModule;
 
   constructor() {
     this.server = new Hono(); // CHANGED
     this.database = new Database("api.sqlite");
+
+
     this.users = new UsersModule(this.database);
   }
 
